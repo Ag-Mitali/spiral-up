@@ -22,6 +22,7 @@ const logos = [
   { src: '/images/38.png', alt: 'Brand 38' },
   { src: '/images/39.png', alt: 'Brand 39' },
   { src: '/images/40.png', alt: 'Brand 40' },
+  { src: '/images/41.png', alt: 'Brand 41' },
 ]
 
 // Duplicate for seamless infinite scroll
