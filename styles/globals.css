@@ -156,3 +156,12 @@ body {
   box-shadow: 0 0 8px rgba(229,62,62,0.5) !important;
 }
 .video-scroll::-webkit-scrollbar-corner { background: transparent !important; }
+
+/* Hide scrollbar utility */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

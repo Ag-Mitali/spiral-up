@@ -58,6 +58,7 @@ function BookACallForm() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [direction, setDirection] = useState(1)
   const [error, setError] = useState<string | null>(null)
+  const [isEarlyStartup, setIsEarlyStartup] = useState(false)
 
   const step = steps[currentStep]
   const progress = ((currentStep + 1) / steps.length) * 100
@@ -70,6 +71,18 @@ function BookACallForm() {
   }
 
   const handleNext = () => {
+    // Skip email validation if early startup checkbox is checked
+    if (step.id === 'email' && isEarlyStartup) {
+      const email = formData.email.trim()
+      if (!email.includes('@') || !email.includes('.')) {
+        setError('Please enter a valid email address')
+        return
+      }
+      setError(null)
+      if (!isLast) { setDirection(1); setCurrentStep(s => s + 1) } else handleSubmit()
+      return
+    }
+
     const err = validateField(step.id, formData)
     if (err) { setError(err); return }
     setError(null)
@@ -191,17 +204,63 @@ function BookACallForm() {
                   })}
                 </div>
               ) : (
-                <div className="relative">
-                  <input
-                    autoFocus
-                    type={step.type}
-                    value={formData[step.id as keyof Omit<FormData, 'services'>]}
-                    onChange={e => handleText(e.target.value)}
-                    onKeyDown={e => { if (e.key === 'Enter') handleNext() }}
-                    placeholder={step.placeholder}
-                    className="w-full bg-transparent pb-4 text-white text-2xl md:text-3xl placeholder-gray-800 outline-none transition-colors duration-200"
-                    style={{ borderBottom: `2px solid ${error ? '#e53e3e' : 'rgba(255,255,255,0.12)'}` }}
-                  />
+                <div>
+                  <div className="relative">
+                    <input
+                      autoFocus
+                      type={step.type}
+                      value={formData[step.id as keyof Omit<FormData, 'services'>]}
+                      onChange={e => handleText(e.target.value)}
+                      onKeyDown={e => { if (e.key === 'Enter') handleNext() }}
+                      placeholder={step.placeholder}
+                      className="w-full bg-transparent pb-4 text-white text-2xl md:text-3xl placeholder-gray-800 outline-none transition-colors duration-200"
+                      style={{ borderBottom: `2px solid ${error ? '#e53e3e' : 'rgba(255,255,255,0.12)'}` }}
+                    />
+                  </div>
+
+                  {/* Early Startup Checkbox - Only for email field */}
+                  {step.id === 'email' && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="mt-6"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsEarlyStartup(!isEarlyStartup)
+                          setError(null)
+                        }}
+                        className="flex items-center gap-3 text-left group"
+                      >
+                        <div
+                          className="w-5 h-5 rounded flex items-center justify-center flex-shrink-0 transition-all duration-200"
+                          style={{
+                            backgroundColor: isEarlyStartup ? '#e53e3e' : 'transparent',
+                            border: isEarlyStartup ? '1px solid #e53e3e' : '1px solid rgba(255,255,255,0.15)',
+                          }}
+                        >
+                          {isEarlyStartup && <Check size={11} className="text-white" strokeWidth={3} />}
+                        </div>
+                        <span 
+                          className="text-sm transition-colors duration-200"
+                          style={{ color: isEarlyStartup ? '#fff' : '#6b7280' }}
+                        >
+                          I&apos;m a very early startup (no work email yet)
+                        </span>
+                      </button>
+                      {isEarlyStartup && (
+                        <motion.p
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          className="mt-2 ml-8 text-xs"
+                          style={{ color: '#6b7280' }}
+                        >
+                          No problem! You can use your personal email.
+                        </motion.p>
+                      )}
+                    </motion.div>
+                  )}
                 </div>
               )}
 

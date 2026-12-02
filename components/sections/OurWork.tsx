@@ -2,13 +2,21 @@
 
 import { useState, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowRight, Play, Link2, Calendar } from 'lucide-react'
+import { ArrowRight, Play, Link2, Calendar, ChevronLeft, ChevronRight, Info } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 
 const ACCENT = '#C8FF00'
 
 const videos = [
+  {
+    id: 7,
+    brand: 'Krav X Prtn',
+    category: 'FMCG',
+    desc: 'High protein meals that fuel performance',
+    format: 'Brand film · 30s',
+    videoSrc: '/videos/Brand Launch Upscaled new.mp4',
+  },
   {
     id: 1,
     brand: 'OrthoInsight',
@@ -35,9 +43,16 @@ const videos = [
   },
 ]
 
-function VideoCard({ video, isMobile }: {
+function VideoCard({ 
+  video, 
+  isMobile, 
+  isInfoOpen, 
+  onToggleInfo 
+}: {
   video: typeof videos[0]
   isMobile: boolean
+  isInfoOpen?: boolean
+  onToggleInfo?: () => void
 }) {
   const [playing, setPlaying] = useState(false)
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -62,7 +77,7 @@ function VideoCard({ video, isMobile }: {
       }}
     >
       <div
-        className={`relative w-full h-full overflow-hidden transition-all duration-300 ${isMobile ? 'rounded-2xl' : 'rounded-l-2xl'}`}
+        className={`relative w-full h-full overflow-hidden transition-all duration-300 rounded-2xl`}
         style={{
           backgroundColor: '#0f0f0f',
           border: '1.5px solid rgba(255,255,255,0.1)',
@@ -138,6 +153,21 @@ function VideoCard({ video, isMobile }: {
             {video.category}
           </span>
         </div>
+
+        {/* Info button — bottom right (desktop only) */}
+        {!isMobile && onToggleInfo && (
+          <button
+            onClick={onToggleInfo}
+            className="absolute bottom-3 right-3 z-10 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200"
+            style={{ 
+              backgroundColor: isInfoOpen ? ACCENT : 'rgba(0,0,0,0.55)', 
+              border: '1.5px solid rgba(255,255,255,0.25)', 
+              backdropFilter: 'blur(4px)' 
+            }}
+          >
+            <Info size={16} className={isInfoOpen ? 'text-black' : 'text-white'} />
+          </button>
+        )}
       </div>
     </div>
   )
@@ -164,7 +194,9 @@ const cardVariants = {
 export default function OurWork() {
   const [activeIndex, setActiveIndex] = useState(0)
   const [brandLink, setBrandLink] = useState('')
+  const [infoOpenIndex, setInfoOpenIndex] = useState<number | null>(0) // Open first video by default
   const scrollRef = useRef<HTMLDivElement>(null)
+  const desktopScrollRef = useRef<HTMLDivElement>(null)
   const router = useRouter()
 
   const handleContinue = () => {
@@ -178,6 +210,15 @@ export default function OurWork() {
     const cardWidth = el.offsetWidth
     const index = Math.round(el.scrollLeft / cardWidth)
     setActiveIndex(index)
+  }
+
+  const scrollToVideo = (direction: 'left' | 'right') => {
+    if (!desktopScrollRef.current) return
+    const scrollAmount = 280 // card width + gap
+    desktopScrollRef.current.scrollBy({
+      left: direction === 'left' ? -scrollAmount : scrollAmount,
+      behavior: 'smooth'
+    })
   }
 
   return (
@@ -250,63 +291,130 @@ export default function OurWork() {
           </p>
         </div>
 
-        {/* ── DESKTOP: horizontal scroll ── */}
-        <motion.div
-          className="hidden lg:flex gap-6 pb-4 mb-12"
-          style={{ paddingTop: '8px', overflow: 'visible' }}
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.3 }}
-        >
-          {videos.map((video) => (
-            <motion.div
-              key={video.id}
-              variants={cardVariants}
-              whileHover={{ y: -10, transition: { duration: 0.3, ease: 'easeOut' } }}
-              className="flex-shrink-0 flex items-stretch gap-0 group cursor-pointer"
-            >
-              {/* Reel */}
-              <div>
-                <VideoCard video={video} isMobile={false} />
-              </div>
+        {/* ── DESKTOP: horizontal scrollable with arrows ── */}
+        <div className="hidden lg:block relative">
+          {/* Left Arrow */}
+          <button
+            onClick={() => scrollToVideo('left')}
+            className="absolute left-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200 -ml-5"
+            style={{ 
+              backgroundColor: 'rgba(0,0,0,0.75)', 
+              border: '1.5px solid rgba(255,255,255,0.15)',
+              backdropFilter: 'blur(8px)'
+            }}
+            onMouseEnter={e => {
+              e.currentTarget.style.backgroundColor = 'rgba(200,255,0,0.9)'
+              e.currentTarget.style.borderColor = ACCENT
+            }}
+            onMouseLeave={e => {
+              e.currentTarget.style.backgroundColor = 'rgba(0,0,0,0.75)'
+              e.currentTarget.style.borderColor = 'rgba(255,255,255,0.15)'
+            }}
+          >
+            <ChevronLeft size={20} className="text-white" />
+          </button>
 
-              {/* Info panel — attached to right of reel */}
-              <div
-                className="w-44 flex flex-col justify-between px-5 py-6 rounded-r-2xl relative overflow-hidden transition-all duration-300"
-                style={{
-                  background: 'linear-gradient(160deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%)',
-                  border: '1.5px solid rgba(255,255,255,0.07)',
-                  borderLeft: 'none',
-                }}
-              >
-                {/* Top — category */}
-                <div>
-                  <span
-                    className="inline-block text-xs font-bold tracking-widest uppercase px-2.5 py-1 rounded-md mb-4"
-                    style={{ backgroundColor: 'rgba(200,255,0,0.08)', color: ACCENT, border: `1px solid rgba(200,255,0,0.2)` }}
-                  >
-                    {video.category}
-                  </span>
-                  <p className="text-white font-bold text-base leading-snug mb-2">{video.brand}</p>
-                  <p className="text-xs leading-relaxed" style={{ color: '#6b7280' }}>{video.desc}</p>
-                </div>
+          {/* Right Arrow */}
+          <button
+            onClick={() => scrollToVideo('right')}
+            className="absolute right-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200 -mr-5"
+            style={{ 
+              backgroundColor: 'rgba(0,0,0,0.75)', 
+              border: '1.5px solid rgba(255,255,255,0.15)',
+              backdropFilter: 'blur(8px)'
+            }}
+            onMouseEnter={e => {
+              e.currentTarget.style.backgroundColor = 'rgba(200,255,0,0.9)'
+              e.currentTarget.style.borderColor = ACCENT
+            }}
+            onMouseLeave={e => {
+              e.currentTarget.style.backgroundColor = 'rgba(0,0,0,0.75)'
+              e.currentTarget.style.borderColor = 'rgba(255,255,255,0.15)'
+            }}
+          >
+            <ChevronRight size={20} className="text-white" />
+          </button>
 
-                {/* Bottom — format */}
-                <div>
-                  <div className="h-px w-full mb-4" style={{ backgroundColor: 'rgba(255,255,255,0.06)' }} />
-                  <p className="text-xs font-medium" style={{ color: '#4b5563' }}>{video.format}</p>
-
-                  {/* Decorative accent dot */}
-                  <div
-                    className="absolute bottom-5 right-5 w-16 h-16 rounded-full opacity-10"
-                    style={{ background: `radial-gradient(circle, ${ACCENT}, transparent)` }}
+          {/* Scrollable container */}
+          <div
+            ref={desktopScrollRef}
+            className="flex gap-5 overflow-x-auto pb-4 mb-12 scrollbar-hide pr-16"
+            style={{ 
+              scrollBehavior: 'smooth',
+              scrollbarWidth: 'none',
+              msOverflowStyle: 'none'
+            }}
+          >
+            {videos.map((video, index) => (
+              <div key={video.id} className="flex-shrink-0 flex items-stretch gap-2">
+                <motion.div
+                  initial={{ opacity: 0, x: -40 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  whileHover={{ y: -10, transition: { duration: 0.3, ease: 'easeOut' } }}
+                  className="relative"
+                >
+                  <VideoCard 
+                    video={video} 
+                    isMobile={false} 
+                    isInfoOpen={infoOpenIndex === index}
+                    onToggleInfo={() => setInfoOpenIndex(infoOpenIndex === index ? null : index)}
                   />
-                </div>
+                </motion.div>
+
+                {/* Info Panel - Expands inline */}
+                <motion.div
+                  initial={false}
+                  animate={{
+                    width: infoOpenIndex === index ? 208 : 0,
+                    opacity: infoOpenIndex === index ? 1 : 0,
+                    marginRight: infoOpenIndex === index ? 0 : -8
+                  }}
+                  transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
+                  className="rounded-2xl flex flex-col justify-between overflow-hidden"
+                  style={{
+                    background: 'linear-gradient(160deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%)',
+                    border: infoOpenIndex === index ? '1.5px solid rgba(255,255,255,0.1)' : 'none',
+                    backdropFilter: 'blur(12px)',
+                    aspectRatio: '9/16'
+                  }}
+                >
+                  <div className="px-5 py-6 h-full flex flex-col justify-between">
+                    {/* Top — category */}
+                    <div>
+                      <span
+                        className="inline-block text-xs font-bold tracking-widest uppercase px-2.5 py-1 rounded-md mb-4"
+                        style={{ backgroundColor: 'rgba(200,255,0,0.12)', color: ACCENT, border: `1px solid rgba(200,255,0,0.25)` }}
+                      >
+                        {video.category}
+                      </span>
+                      <p className="text-white font-bold text-base leading-snug mb-2">{video.brand}</p>
+                      <p className="text-xs leading-relaxed" style={{ color: '#9ca3af' }}>{video.desc}</p>
+                    </div>
+
+                    {/* Bottom — format */}
+                    <div>
+                      <div className="h-px w-full mb-4" style={{ backgroundColor: 'rgba(255,255,255,0.08)' }} />
+                      <p className="text-xs font-medium" style={{ color: '#6b7280' }}>{video.format}</p>
+
+                      {/* Decorative accent dot */}
+                      <div
+                        className="absolute bottom-5 right-5 w-16 h-16 rounded-full opacity-10"
+                        style={{ background: `radial-gradient(circle, ${ACCENT}, transparent)` }}
+                      />
+                    </div>
+                  </div>
+                </motion.div>
               </div>
-            </motion.div>
-          ))}
-        </motion.div>
+            ))}
+          </div>
+
+          {/* Scroll hint */}
+          <p className="text-center text-xs tracking-widest uppercase mb-8" style={{ color: 'rgba(255,255,255,0.3)' }}>
+            Scroll or use arrows to explore
+          </p>
+        </div>
 
         {/* CTA below videos */}
         <motion.div
