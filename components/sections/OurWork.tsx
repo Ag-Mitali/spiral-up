@@ -173,24 +173,6 @@ function VideoCard({
   )
 }
 
-const containerVariants = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.18,
-    },
-  },
-}
-
-const cardVariants = {
-  hidden: { opacity: 0, x: -80 },
-  show: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] },
-  },
-}
-
 export default function OurWork() {
   const [activeIndex, setActiveIndex] = useState(0)
   const [brandLink, setBrandLink] = useState('')
