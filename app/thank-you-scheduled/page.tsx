@@ -32,7 +32,17 @@ function ThankYouScheduledContent() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center px-6 py-12">
+    <div className="min-h-screen bg-black text-white flex flex-col">
+
+      {/* Back to Home Button - Mobile & Desktop */}
+      <div className="px-6 py-5 flex items-center justify-between">
+        <Link href="/" className="flex items-center gap-2 text-sm font-medium text-white hover:text-gray-300 transition-colors">
+          <span className="text-lg">←</span> Back to home
+        </Link>
+      </div>
+
+      {/* Content */}
+      <div className="flex-1 flex items-center justify-center px-6 py-12">
 
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
@@ -125,10 +135,12 @@ function ThankYouScheduledContent() {
           </a>
         </motion.div>
 
-        <Link href="/" className="text-sm text-gray-600 hover:text-white transition-colors">
+        <Link href="/" className="text-sm text-gray-600 hover:text-white transition-colors mt-4 inline-block">
           ← Back to home
         </Link>
       </motion.div>
+
+      </div>
     </div>
   )
 }
