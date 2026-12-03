@@ -64,7 +64,14 @@ export default function CustomCalendar({ onBookingComplete, userName }: CustomCa
       setBookedSlots([]) // Clear previous slots immediately
       
       try {
-        const dateStr = selectedDate.toISOString().split('T')[0]
+        // Format date as YYYY-MM-DD without timezone conversion
+        const year = selectedDate.getFullYear()
+        const month = String(selectedDate.getMonth() + 1).padStart(2, '0')
+        const day = String(selectedDate.getDate()).padStart(2, '0')
+        const dateStr = `${year}-${month}-${day}`
+        
+        console.log('Fetching booked slots for date:', dateStr)
+        
         const controller = new AbortController()
         const timeoutId = setTimeout(() => controller.abort(), 10000) // 10 second timeout
         
@@ -80,8 +87,11 @@ export default function CustomCalendar({ onBookingComplete, userName }: CustomCa
         }
         
         const data = await response.json()
+        console.log('Received booked slots:', data)
+        
         if (data.success) {
           setBookedSlots(data.bookedSlots || [])
+          console.log('Booked slots set to:', data.bookedSlots)
         } else {
           console.error('Error from API:', data.error)
           // Show slots anyway even if check fails
@@ -131,6 +141,10 @@ export default function CustomCalendar({ onBookingComplete, userName }: CustomCa
     if (!date) return false
     const today = new Date()
     today.setHours(0, 0, 0, 0)
+    
+    // Disable Sundays (day 0)
+    if (date.getDay() === 0) return false
+    
     return date >= today
   }
 
@@ -148,7 +162,14 @@ export default function CustomCalendar({ onBookingComplete, userName }: CustomCa
     if (!selectedDate || !selectedTime) return
     
     setSubmitting(true)
-    const dateStr = selectedDate.toISOString().split('T')[0]
+    
+    // Format date as YYYY-MM-DD without timezone conversion
+    const year = selectedDate.getFullYear()
+    const month = String(selectedDate.getMonth() + 1).padStart(2, '0')
+    const day = String(selectedDate.getDate()).padStart(2, '0')
+    const dateStr = `${year}-${month}-${day}`
+    
+    console.log('Confirming booking with date:', dateStr, 'and time:', selectedTime)
     
     onBookingComplete(dateStr, selectedTime)
   }
@@ -200,20 +221,26 @@ export default function CustomCalendar({ onBookingComplete, userName }: CustomCa
               const isSelected = date && selectedDate && 
                 date.toDateString() === selectedDate.toDateString()
               const isSelectable = isDateSelectable(date)
+              const isSunday = date && date.getDay() === 0
               
               return (
                 <button
                   key={index}
                   onClick={() => handleDateSelect(date)}
                   disabled={!date || !isSelectable}
-                  className="aspect-square rounded-lg flex items-center justify-center text-sm font-medium transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                  className="aspect-square rounded-lg flex items-center justify-center text-sm font-medium transition-all disabled:opacity-30 disabled:cursor-not-allowed relative"
                   style={{
                     backgroundColor: isSelected ? '#e53e3e' : 'rgba(255,255,255,0.05)',
-                    color: isSelected ? '#fff' : '#9ca3af',
+                    color: isSelected ? '#fff' : isSunday ? '#6b7280' : '#9ca3af',
                     border: isSelected ? '1px solid #e53e3e' : '1px solid transparent',
                   }}
                 >
                   {date?.getDate()}
+                  {isSunday && date && (
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="w-full h-px" style={{ backgroundColor: '#6b7280', transform: 'rotate(-45deg)' }} />
+                    </div>
+                  )}
                 </button>
               )
             })}
@@ -254,6 +281,10 @@ export default function CustomCalendar({ onBookingComplete, userName }: CustomCa
                     const isBooked = bookedSlots.includes(time)
                     const isSelected = selectedTime === time
                     const displayTime = convertTime(time)
+                    
+                    if (isBooked) {
+                      console.log(`Slot ${time} is booked`)
+                    }
                     
                     return (
                       <button

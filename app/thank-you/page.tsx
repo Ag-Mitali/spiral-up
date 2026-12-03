@@ -35,6 +35,11 @@ function ThankYouContent() {
       const brandLink = searchParams.get('brandLink') || ''
       const source = searchParams.get('source') || ''
 
+      // Format date properly to avoid timezone issues
+      const formattedDate = new Date(date + 'T00:00:00').toLocaleDateString('en-CA') // YYYY-MM-DD format
+
+      console.log('Submitting booking:', { date: formattedDate, time, name, email })
+
       // Submit complete data with booking info to Google Sheets
       const response = await fetch('/api/submit', {
         method: 'POST',
@@ -47,14 +52,17 @@ function ThankYouContent() {
           services: services.split(',').filter(Boolean),
           brandLink,
           source,
-          bookingDate: date,
+          bookingDate: formattedDate,
           bookingTime: time,
         }),
       })
 
+      const result = await response.json()
+      console.log('Booking response:', result)
+
       if (response.ok) {
-        // Redirect to final thank you page
-        router.push(`/thank-you-scheduled?date=${date}&time=${encodeURIComponent(time)}`)
+        // Redirect to final thank you page with original date string
+        router.push(`/thank-you-scheduled?date=${formattedDate}&time=${encodeURIComponent(time)}`)
       } else {
         alert('Something went wrong. Please try again.')
         setSubmitting(false)
@@ -98,7 +106,7 @@ function ThankYouContent() {
             <span style={{ color: '#e53e3e' }}>Now let's find a time.</span>
           </h1>
           <p className="text-gray-400 text-sm md:text-base max-w-lg mx-auto">
-            Pick a date and time below that works for you. It's a no-obligation, 20-minute call — no pitch, just a conversation.
+            Pick a date and time below that works for you. It's a no-obligation, 30-minute call — no pitch, just a conversation.
           </p>
         </motion.div>
 

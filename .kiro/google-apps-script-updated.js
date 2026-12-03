@@ -23,8 +23,8 @@ const HEADERS = [
   'Services',
   'Brand Link',
   'Source',
-  'Booking Date',
-  'Booking Time',
+  'Date',
+  'Time',
 ]
 
 function doPost(e) {
@@ -100,32 +100,75 @@ function doGet(e) {
 function getBookedSlots(sheet, date) {
   const data = sheet.getDataRange().getValues()
   const headers = data[0]
-  const dateIndex = headers.indexOf('Booking Date')
-  const timeIndex = headers.indexOf('Booking Time')
+  const dateIndex = headers.indexOf('Date')
+  const timeIndex = headers.indexOf('Time')
+  
+  Logger.log('Looking for date: "' + date + '"')
+  Logger.log('Date column index: ' + dateIndex)
+  Logger.log('Time column index: ' + timeIndex)
   
   const bookedSlots = []
   
   for (let i = 1; i < data.length; i++) {
     const row = data[i]
-    if (row[dateIndex] === date && row[timeIndex]) {
-      bookedSlots.push(row[timeIndex])
+    let rowDate = row[dateIndex]
+    let rowTime = row[timeIndex]
+    
+    // Skip empty rows
+    if (!rowDate || !rowTime) continue
+    
+    // Convert date to YYYY-MM-DD format if it's a Date object
+    if (rowDate instanceof Date) {
+      const year = rowDate.getFullYear()
+      const month = String(rowDate.getMonth() + 1).padStart(2, '0')
+      const day = String(rowDate.getDate()).padStart(2, '0')
+      rowDate = year + '-' + month + '-' + day
+    } else {
+      // It's already a string, just trim it
+      rowDate = String(rowDate).trim()
+    }
+    
+    // Trim the time string
+    rowTime = String(rowTime).trim()
+    
+    Logger.log('Row ' + i + ' - Date: "' + rowDate + '", Time: "' + rowTime + '"')
+    Logger.log('Date match: "' + rowDate + '" === "' + date + '" = ' + (rowDate === date))
+    
+    if (rowDate === date) {
+      bookedSlots.push(rowTime)
+      Logger.log('✓ Added booked slot: "' + rowTime + '"')
     }
   }
   
+  Logger.log('=== Final booked slots: ' + JSON.stringify(bookedSlots) + ' ===')
+  
   return ContentService
-    .createTextOutput(JSON.stringify({ success: true, bookedSlots }))
+    .createTextOutput(JSON.stringify({ success: true, bookedSlots: bookedSlots }))
     .setMimeType(ContentService.MimeType.JSON)
 }
 
 function checkAvailability(sheet, date, time) {
   const data = sheet.getDataRange().getValues()
   const headers = data[0]
-  const dateIndex = headers.indexOf('Booking Date')
-  const timeIndex = headers.indexOf('Booking Time')
+  const dateIndex = headers.indexOf('Date')
+  const timeIndex = headers.indexOf('Time')
   
   for (let i = 1; i < data.length; i++) {
     const row = data[i]
-    if (row[dateIndex] === date && row[timeIndex] === time) {
+    let rowDate = row[dateIndex]
+    const rowTime = String(row[timeIndex]).trim()
+    
+    // Convert date to YYYY-MM-DD format if it's a Date object
+    if (rowDate instanceof Date) {
+      const year = rowDate.getFullYear()
+      const month = String(rowDate.getMonth() + 1).padStart(2, '0')
+      const day = String(rowDate.getDate()).padStart(2, '0')
+      rowDate = year + '-' + month + '-' + day
+    } else {
+      rowDate = String(rowDate).trim()
+    }
+    
+    if (rowDate === date && rowTime === time) {
       return ContentService
         .createTextOutput(JSON.stringify({ success: true, available: false }))
         .setMimeType(ContentService.MimeType.JSON)

@@ -13,6 +13,7 @@ const videos = [
     id: 7,
     brand: 'Krav X Prtn',
     category: 'Food',
+    categorySubtext: 'Shock Value',
     desc: 'High protein meals that fuel performance',
     format: 'Brand film · 30s',
     videoSrc: '/videos/Brand Launch Upscaled new.mp4',
@@ -21,6 +22,7 @@ const videos = [
     id: 8,
     brand: 'Luxury Resort',
     category: 'Hospitality',
+    categorySubtext: 'Trending + Film making',
     desc: 'Capturing elegance and world-class service',
     format: 'Brand film · 30s',
     videoSrc: '/videos/hospitality-new.mp4',
@@ -29,6 +31,7 @@ const videos = [
     id: 1,
     brand: 'OrthoInsight',
     category: 'Medical',
+    categorySubtext: 'Podcast',
     desc: 'Builds trust through clinical authority',
     format: 'Brand reel · 30s',
     videoSrc: '/videos/Types Of Fracture.mp4',
@@ -37,6 +40,7 @@ const videos = [
     id: 4,
     brand: 'Asus',
     category: 'Tech',
+    categorySubtext: 'Microdrama',
     desc: 'Showcases durability in real-world use',
     format: 'Brand film · 30s',
     videoSrc: '/videos/Asus New.mp4',
@@ -45,6 +49,7 @@ const videos = [
     id: 6,
     brand: 'Bastar Farms',
     category: 'FMCG',
+    categorySubtext: 'Shock Value',
     desc: 'Highlights real ingredients',
     format: 'Product reel · 18s',
     videoSrc: '/videos/Bastar Tsunami.mp4',
@@ -153,13 +158,21 @@ function VideoCard({
         </button>
 
         {/* Category label — bottom left */}
-        <div className="absolute bottom-3 left-3 z-10">
+        <div className="absolute bottom-3 left-3 z-10 flex flex-col gap-1">
           <span
-            className="text-xs font-bold tracking-widest uppercase px-2 py-1 rounded-md"
+            className="text-xs font-bold tracking-widest uppercase px-2 py-1 rounded-md w-fit"
             style={{ backgroundColor: 'rgba(0,0,0,0.55)', color: ACCENT, backdropFilter: 'blur(4px)' }}
           >
             {video.category}
           </span>
+          {video.categorySubtext && (
+            <span
+              className="text-[10px] font-semibold tracking-wide px-2 py-0.5 rounded-md w-fit"
+              style={{ backgroundColor: 'rgba(0,0,0,0.55)', color: '#fff', backdropFilter: 'blur(4px)' }}
+            >
+              {video.categorySubtext}
+            </span>
+          )}
         </div>
 
         {/* Info button — bottom right (desktop only) */}

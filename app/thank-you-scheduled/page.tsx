@@ -85,7 +85,7 @@ function ThankYouScheduledContent() {
           <p className="text-xs font-bold tracking-widest uppercase mb-4" style={{ color: '#6b7280' }}>What to expect</p>
           <ul className="flex flex-col gap-3">
             {[
-              'A 20-minute no-obligation conversation',
+              'A 30-minute no-obligation conversation',
               "We'll ask about your business and goals",
               "You'll get honest, direct feedback from us",
               'No hard sell — just clarity on how we can help',
