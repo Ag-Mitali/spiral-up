@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, Calendar, Clock } from 'lucide-react'
 
 // Time slots from 2:00 PM to 8:30 PM IST (30-min intervals)
@@ -14,10 +14,9 @@ const TIME_SLOTS = [
 
 interface CustomCalendarProps {
   onBookingComplete: (date: string, time: string) => void
-  userName: string
 }
 
-export default function CustomCalendar({ onBookingComplete, userName }: CustomCalendarProps) {
+export default function CustomCalendar({ onBookingComplete }: CustomCalendarProps) {
   const [currentMonth, setCurrentMonth] = useState(new Date())
   const [selectedDate, setSelectedDate] = useState<Date | null>(null)
   const [selectedTime, setSelectedTime] = useState<string | null>(null)

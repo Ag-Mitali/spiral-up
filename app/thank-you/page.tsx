@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, Suspense, useState } from 'react'
+import { useEffect, Suspense } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { CheckCircle } from 'lucide-react'
@@ -16,7 +16,6 @@ function ThankYouContent() {
   const router = useRouter()
   const name = searchParams.get('name') || ''
   const email = searchParams.get('email') || ''
-  const [submitting, setSubmitting] = useState(false)
 
   useEffect(() => {
     if (typeof window !== 'undefined' && window.fbq) {
@@ -25,8 +24,6 @@ function ThankYouContent() {
   }, [])
 
   const handleBookingComplete = async (date: string, time: string) => {
-    setSubmitting(true)
-    
     try {
       // Get all form data from URL params
       const company = searchParams.get('company') || ''
@@ -65,12 +62,10 @@ function ThankYouContent() {
         router.push(`/thank-you-scheduled?date=${formattedDate}&time=${encodeURIComponent(time)}`)
       } else {
         alert('Something went wrong. Please try again.')
-        setSubmitting(false)
       }
     } catch (error) {
       console.error('Booking error:', error)
       alert('Something went wrong. Please try again.')
-      setSubmitting(false)
     }
   }
 
@@ -118,7 +113,6 @@ function ThankYouContent() {
         >
           <CustomCalendar 
             onBookingComplete={handleBookingComplete}
-            userName={name}
           />
         </motion.div>
 
