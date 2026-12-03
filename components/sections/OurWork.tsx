@@ -12,10 +12,18 @@ const videos = [
   {
     id: 7,
     brand: 'Krav X Prtn',
-    category: 'FMCG',
+    category: 'Food',
     desc: 'High protein meals that fuel performance',
     format: 'Brand film · 30s',
     videoSrc: '/videos/Brand Launch Upscaled new.mp4',
+  },
+  {
+    id: 8,
+    brand: 'Luxury Resort',
+    category: 'Hospitality',
+    desc: 'Capturing elegance and world-class service',
+    format: 'Brand film · 30s',
+    videoSrc: '/videos/hospitality-new.mp4',
   },
   {
     id: 1,

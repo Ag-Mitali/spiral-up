@@ -1,9 +1,10 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, Suspense } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { CalendarCheck, MessageCircle, Phone } from 'lucide-react'
+import { useSearchParams } from 'next/navigation'
 
 declare global {
   interface Window {
@@ -11,7 +12,18 @@ declare global {
   }
 }
 
-export default function ThankYouScheduledPage() {
+function ThankYouScheduledContent() {
+  const searchParams = useSearchParams()
+  const date = searchParams.get('date') || ''
+  const time = searchParams.get('time') || ''
+
+  const formattedDate = date ? new Date(date).toLocaleDateString('en-US', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  }) : ''
+
   useEffect(() => {
     // Fire Meta Pixel Schedule event
     if (typeof window !== 'undefined' && window.fbq) {
@@ -48,9 +60,18 @@ export default function ThankYouScheduledPage() {
           <h1 className="text-3xl md:text-4xl font-bold text-white leading-tight mb-4">
             You're all set!
           </h1>
-          <p className="text-gray-400 text-sm md:text-base leading-relaxed mb-10">
+          <p className="text-gray-400 text-sm md:text-base leading-relaxed mb-6">
             Your call is booked. You'll receive a confirmation on your email shortly. We're looking forward to speaking with you.
           </p>
+
+          {/* Booking details */}
+          {date && time && (
+            <div className="rounded-xl p-4 mb-10 inline-block" style={{ backgroundColor: 'rgba(229,62,62,0.1)', border: '1px solid rgba(229,62,62,0.3)' }}>
+              <p className="text-xs font-bold tracking-widest uppercase mb-2" style={{ color: '#e53e3e' }}>Your Booking</p>
+              <p className="text-white font-semibold">{formattedDate}</p>
+              <p className="text-white font-semibold text-lg mt-1">{time}</p>
+            </div>
+          )}
         </motion.div>
 
         {/* What to expect */}
@@ -109,5 +130,17 @@ export default function ThankYouScheduledPage() {
         </Link>
       </motion.div>
     </div>
+  )
+}
+
+export default function ThankYouScheduledPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-black flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-red-500 border-t-transparent rounded-full animate-spin" />
+      </div>
+    }>
+      <ThankYouScheduledContent />
+    </Suspense>
   )
 }

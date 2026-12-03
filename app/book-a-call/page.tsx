@@ -97,18 +97,21 @@ function BookACallForm() {
   const handleSubmit = async () => {
     setIsSubmitting(true)
     try {
-      await fetch('/api/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, brandLink, source }),
-      })
-    } catch (err) { console.error(err) }
-    finally {
+      // Don't submit to Google Sheets yet - just pass data to thank-you page
+      // We'll submit everything (including booking slot) from the thank-you page
       const params = new URLSearchParams({
         name: formData.name,
+        company: formData.company,
         email: formData.email,
+        phone: formData.phone,
+        services: formData.services.join(','),
+        brandLink,
+        source,
       })
       router.push(`/thank-you?${params.toString()}`)
+    } catch (err) {
+      console.error(err)
+      setIsSubmitting(false)
     }
   }
 
