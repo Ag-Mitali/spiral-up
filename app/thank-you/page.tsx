@@ -80,7 +80,7 @@ function ThankYouContent() {
         <span className="text-xs text-gray-600">Step 1 of 2</span>
       </div>
 
-      <div className="flex-1 max-w-5xl mx-auto w-full px-6 py-8">
+      <div className="flex-1 max-w-5xl mx-auto w-full px-6 py-8 pb-32">
 
         {/* Success message */}
         <motion.div
