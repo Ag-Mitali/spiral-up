@@ -125,12 +125,16 @@ export default function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* Right side — 3 portrait video cards */}
-          <div className="hidden lg:flex items-center justify-center gap-3">
+          {/* Right side — portrait video cards */}
+          <div className="hidden lg:flex items-center justify-center gap-3 flex-wrap">
             {[
               { src: '/videos/Types of Fracture.mp4', label: 'Medical' },
               { src: '/videos/Bastar Tsunami.mp4', label: 'FMCG' },
               { src: '/videos/asus new.mp4', label: 'Tech' },
+              { src: '/videos/Couple reduced.mp4', label: 'Food' },
+              { src: '/videos/Gym reduced.mp4', label: 'Fitness' },
+              { src: '/videos/Oracura.mp4', label: 'Healthcare' },
+              { src: '/videos/Burger reduced.mp4', label: 'Food' },
             ].map((video, i) => (
               <motion.div
                 key={i}
