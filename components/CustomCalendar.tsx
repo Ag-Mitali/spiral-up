@@ -281,6 +281,32 @@ export default function CustomCalendar({ onBookingComplete }: CustomCalendarProp
                     const isSelected = selectedTime === time
                     const displayTime = convertTime(time)
                     
+                    // Check if this is today and if the time has passed
+                    const today = new Date()
+                    today.setHours(0, 0, 0, 0)
+                    const selectedDateOnly = new Date(selectedDate)
+                    selectedDateOnly.setHours(0, 0, 0, 0)
+                    const isToday = selectedDateOnly.getTime() === today.getTime()
+                    
+                    let isPastTime = false
+                    if (isToday) {
+                      // Parse the time slot to check if it's in the past
+                      const [timeStr, period] = time.split(' ')
+                      const [hours, minutes] = timeStr.split(':')
+                      let hour24 = parseInt(hours)
+                      if (period === 'PM' && hour24 !== 12) hour24 += 12
+                      if (period === 'AM' && hour24 === 12) hour24 = 0
+                      
+                      const slotTime = new Date()
+                      slotTime.setHours(hour24, parseInt(minutes), 0, 0)
+                      
+                      const now = new Date()
+                      isPastTime = slotTime <= now
+                    }
+                    
+                    // Don't show past time slots for today
+                    if (isPastTime) return null
+                    
                     if (isBooked) {
                       console.log(`Slot ${time} is booked`)
                     }
