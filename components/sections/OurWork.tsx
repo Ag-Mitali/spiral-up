@@ -197,7 +197,7 @@ function VideoCard({
 export default function OurWork() {
   const [activeIndex, setActiveIndex] = useState(0)
   const [brandLink, setBrandLink] = useState('')
-  const [infoOpenIndex, setInfoOpenIndex] = useState<number | null>(0) // Open first video by default
+  const [infoOpenIndex, setInfoOpenIndex] = useState<number | null>(null) // Closed by default
   const scrollRef = useRef<HTMLDivElement>(null)
   const desktopScrollRef = useRef<HTMLDivElement>(null)
   const router = useRouter()
