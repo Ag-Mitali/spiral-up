@@ -54,6 +54,42 @@ const videos = [
     format: 'Product reel · 18s',
     videoSrc: '/videos/Bastar Tsunami.mp4',
   },
+  {
+    id: 9,
+    brand: 'Couple Dining',
+    category: 'Food',
+    categorySubtext: 'Lifestyle Ad',
+    desc: 'Capturing authentic dining moments',
+    format: 'Brand reel · 20s',
+    videoSrc: '/videos/Couple reduced.mp4',
+  },
+  {
+    id: 10,
+    brand: 'Fitness Studio',
+    category: 'Fitness',
+    categorySubtext: 'Energy & Movement',
+    desc: 'Showcasing strength and dedication',
+    format: 'Brand film · 25s',
+    videoSrc: '/videos/Gym reduced.mp4',
+  },
+  {
+    id: 11,
+    brand: 'Oracura',
+    category: 'Healthcare',
+    categorySubtext: 'Product Showcase',
+    desc: 'Premium healthcare essentials',
+    format: 'Product reel · 22s',
+    videoSrc: '/videos/Oracura.mp4',
+  },
+  {
+    id: 12,
+    brand: 'Burger Restaurant',
+    category: 'Food',
+    categorySubtext: 'Craving Appeal',
+    desc: 'Making food irresistible',
+    format: 'Product reel · 18s',
+    videoSrc: '/videos/Burger reduced.mp4',
+  },
 ]
 
 function VideoCard({ 
