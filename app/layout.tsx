@@ -7,8 +7,8 @@ export const metadata: Metadata = {
   description: 'Transform your vision into reality with cutting-edge AI videos, professional ads, and stunning websites. Your digital transformation starts here.',
   keywords: 'AI videos, digital marketing, advertising, web design, Spiral Up Digital',
   icons: {
-    icon: '/favicon.png',
-    apple: '/favicon.png',
+    icon: '/images/Spiral up logo - new.png',
+    apple: '/images/Spiral up logo - new.png',
   },
   openGraph: {
     title: 'Spiral Up Digital',
