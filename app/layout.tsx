@@ -4,7 +4,7 @@ import FloatingContact from '@/components/FloatingContact'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://spiralupdigital.com'),
-  title: 'Spiral Up Digital',
+  title: 'Content that moves the needle',
   description: 'Transform your vision into reality with cutting-edge AI videos, professional ads, and stunning websites. Your digital transformation starts here.',
   keywords: 'AI videos, digital marketing, advertising, web design, Spiral Up Digital',
   icons: {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     apple: '/images/Spiral up logo - new.png',
   },
   openGraph: {
-    title: 'Spiral Up Digital',
+    title: 'Content that moves the needle',
     description: 'Transform your vision into reality with AI-powered solutions',
     type: 'website',
     locale: 'en_US',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Spiral Up Digital',
+    title: 'Content that moves the needle',
     description: 'Transform your vision into reality with AI-powered solutions',
     images: ['/images/Spiral up logo - new.png'],
   },
