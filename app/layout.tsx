@@ -3,6 +3,7 @@ import '@/styles/globals.css'
 import FloatingContact from '@/components/FloatingContact'
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://spiralupdigital.com'),
   title: 'Spiral Up Digital',
   description: 'Transform your vision into reality with cutting-edge AI videos, professional ads, and stunning websites. Your digital transformation starts here.',
   keywords: 'AI videos, digital marketing, advertising, web design, Spiral Up Digital',
@@ -15,6 +16,20 @@ export const metadata: Metadata = {
     description: 'Transform your vision into reality with AI-powered solutions',
     type: 'website',
     locale: 'en_US',
+    images: [
+      {
+        url: '/images/Spiral up logo - new.png',
+        width: 1200,
+        height: 630,
+        alt: 'Spiral Up Digital Logo',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Spiral Up Digital',
+    description: 'Transform your vision into reality with AI-powered solutions',
+    images: ['/images/Spiral up logo - new.png'],
   },
 }
 
